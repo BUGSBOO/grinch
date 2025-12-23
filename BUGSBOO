@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist для Санты</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+<canvas id="snow"></canvas>
+
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let flakes = [];
+
+for (let i = 0; i < 80; i++) {
+  flakes.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("bg-grinch.jpg") center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+
+/* затемнение для читаемости */
+.overlay {
+  background: rgba(0,0,0,0.25);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* верхний арт */
+.top-art {
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto 0;
+}
+
+/* лицо Гринча */
+.face-wrap {
+  position: relative;
+  width: 220px;
+  margin: 10px auto;
+}
+
+.face {
+  width: 100%;
+}
+
+/* моргание */
+.eyes {
+  position: absolute;
+  inset: 0;
+  animation: blink 5s infinite;
+}
+
+@keyframes blink {
+  0%, 96%, 100% { transform: scaleY(1); }
+  97%, 99% { transform: scaleY(0.1); }
+}
+
+h1 {
+  margin: 10px;
+  font-size: 22px;
+}
+
+.list {
+  margin: 20px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.item {
+  background: rgba(255,255,255,0.15);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.item input {
+  transform: scale(1.4);
+}
+
+.add {
+  display: flex;
+  gap: 10px;
+  margin: 15px 20px;
+}
+
+.add input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.add button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #b30000;
+  color: #fff;
+  font-size: 18px;
+}
+
+.music-btn {
+  margin-top: 10px;
+  background: #7a0000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: #fff;
+}
+
+/* нижний арт (рука) */
+.bottom-art {
+  width: 160px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<img src="grinch-full.png" class="top-art">
+
+<div class="face-wrap">
+  <img src="grinch-face.png" class="face">
+  <img src="grinch-face.png" class="eyes">
+</div>
+
+<h1>🎄 Wishlist для Санты</h1>
+
+<button class="music-btn" onclick="toggleMusic()">🎶 Включить Гринча</button>
+
+<div class="list" id="list">
+  <div class="item"><span>🎁 Воронка Hario w60</span><input type="checkbox"></div>
+  <div class="item"><span>🎧 Наушники Marshall Major 5 черные</span><input type="checkbox"></div>
+</div>
+<div class="item"><span>🎁 Высокие носки</span><input type="checkbox"></div>
+<div class="item"><span>🎁 перчатки The North Face Red Box Fleece Glove Lamoda </span><input type="checkbox"></div>
+<div class="item"><span>🎁 Стоицизм Джон Селларс</span><input type="checkbox"></div>
+<div class="item"><span>🎁 Аэрогриль</span><input type="checkbox"></div>
+
+<div class="add">
+  <input id="giftInput" placeholder="Добавить подарок">
+  <button onclick="addGift()">+</button>
+</div>
+
+<img src="grinch-hand.png" class="bottom-art">
+
+<audio id="music" loop>
+  <source src="grinch-theme.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+function addGift() {
+  const input = document.getElementById("giftInput");
+  if (!input.value) return;
+  const div = document.createElement("div");
+  div.className = "item";
+  div.innerHTML = `<span>🎁 ${input.value}</span><input type="checkbox">`;
+  document.getElementById("list").appendChild(div);
+  input.value = "";
+}
+
+function toggleMusic() {
+  const m = document.getElementById("music");
+  m.paused ? m.play() : m.pause();
+}
+</script>
+
+</body>
+</html>
